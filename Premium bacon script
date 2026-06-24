@@ -1,0 +1,297 @@
+-- Bacon Scripts GUI
+-- Credits: Izzlinz, Koshmar
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+-- GUI Setup
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local TitleLabel = Instance.new("TextLabel")
+local CreditsLabel = Instance.new("TextLabel")
+local MinimizeBtn = Instance.new("TextButton")
+local CloseBtn = Instance.new("TextButton")
+local CopyAvatarFrame = Instance.new("Frame")
+local FlingFrame = Instance.new("Frame")
+local TeleportFrame = Instance.new("Frame")
+local FlyButton = Instance.new("TextButton")
+
+ScreenGui.Name = "BaconScripts"
+ScreenGui.Parent = LocalPlayer.PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+-- Main Frame
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(255, 140, 0)
+MainFrame.Size = UDim2.new(0, 320, 0, 400)
+MainFrame.Position = UDim2.new(0.5, -160, 0.5, -200)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 8)
+UICorner.Parent = MainFrame
+
+-- Credits
+CreditsLabel.Name = "Credits"
+CreditsLabel.Parent = MainFrame
+CreditsLabel.BackgroundTransparency = 1
+CreditsLabel.Size = UDim2.new(1, -80, 0, 20)
+CreditsLabel.Position = UDim2.new(0, 5, 0, 5)
+CreditsLabel.Font = Enum.Font.GothamBold
+CreditsLabel.Text = "Credits: Izzlinz, Koshmar"
+CreditsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+CreditsLabel.TextSize = 11
+CreditsLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Title
+TitleLabel.Name = "Title"
+TitleLabel.Parent = MainFrame
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Size = UDim2.new(1, -80, 0, 35)
+TitleLabel.Position = UDim2.new(0, 0, 0, 22)
+TitleLabel.Font = Enum.Font.GothamBold
+TitleLabel.Text = "Bacon Scripts"
+TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleLabel.TextSize = 22
+
+-- Minimize Button (-)
+MinimizeBtn.Name = "MinimizeBtn"
+MinimizeBtn.Parent = MainFrame
+MinimizeBtn.BackgroundColor3 = Color3.fromRGB(200, 100, 0)
+MinimizeBtn.Size = UDim2.new(0, 28, 0, 28)
+MinimizeBtn.Position = UDim2.new(1, -62, 0, 5)
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.Text = "-"
+MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeBtn.TextSize = 20
+MinimizeBtn.BorderSizePixel = 0
+local UICorner2 = Instance.new("UICorner")
+UICorner2.CornerRadius = UDim.new(0, 6)
+UICorner2.Parent = MinimizeBtn
+
+-- Close Button (X)
+CloseBtn.Name = "CloseBtn"
+CloseBtn.Parent = MainFrame
+CloseBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseBtn.Size = UDim2.new(0, 28, 0, 28)
+CloseBtn.Position = UDim2.new(1, -30, 0, 5)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextSize = 16
+CloseBtn.BorderSizePixel = 0
+local UICorner3 = Instance.new("UICorner")
+UICorner3.CornerRadius = UDim.new(0, 6)
+UICorner3.Parent = CloseBtn
+
+-- Content Frame (to hide/show on minimize)
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Name = "ContentFrame"
+ContentFrame.Parent = MainFrame
+ContentFrame.BackgroundTransparency = 1
+ContentFrame.Size = UDim2.new(1, 0, 1, -60)
+ContentFrame.Position = UDim2.new(0, 0, 0, 60)
+
+local function makeSection(title, yPos)
+    local frame = Instance.new("Frame")
+    frame.BackgroundColor3 = Color3.fromRGB(220, 110, 0)
+    frame.Size = UDim2.new(1, -20, 0, 80)
+    frame.Position = UDim2.new(0, 10, 0, yPos)
+    frame.BorderSizePixel = 0
+    frame.Parent = ContentFrame
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 6)
+    c.Parent = frame
+
+    local lbl = Instance.new("TextLabel")
+    lbl.BackgroundTransparency = 1
+    lbl.Size = UDim2.new(1, 0, 0, 22)
+    lbl.Position = UDim2.new(0, 8, 0, 4)
+    lbl.Font = Enum.Font.GothamBold
+    lbl.Text = title
+    lbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    lbl.TextSize = 13
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    lbl.Parent = frame
+    return frame
+end
+
+-- === COPY AVATAR SECTION ===
+local copyFrame = makeSection("Copy Avatar", 0)
+local copyInput = Instance.new("TextBox")
+copyInput.PlaceholderText = "Enter username..."
+copyInput.Size = UDim2.new(0.6, 0, 0, 28)
+copyInput.Position = UDim2.new(0, 8, 0, 30)
+copyInput.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+copyInput.TextColor3 = Color3.fromRGB(0, 0, 0)
+copyInput.Font = Enum.Font.Gotham
+copyInput.TextSize = 13
+copyInput.BorderSizePixel = 0
+copyInput.Parent = copyFrame
+local c1 = Instance.new("UICorner") c1.CornerRadius = UDim.new(0,4) c1.Parent = copyInput
+
+local copyBtn = Instance.new("TextButton")
+copyBtn.Text = "Copy"
+copyBtn.Size = UDim2.new(0.3, 0, 0, 28)
+copyBtn.Position = UDim2.new(0.68, 0, 0, 30)
+copyBtn.BackgroundColor3 = Color3.fromRGB(255, 80, 0)
+copyBtn.TextColor3 = Color3.fromRGB(255,255,255)
+copyBtn.Font = Enum.Font.GothamBold
+copyBtn.TextSize = 13
+copyBtn.BorderSizePixel = 0
+copyBtn.Parent = copyFrame
+local c2 = Instance.new("UICorner") c2.CornerRadius = UDim.new(0,4) c2.Parent = copyBtn
+
+copyBtn.MouseButton1Click:Connect(function()
+    local username = copyInput.Text
+    local success, userId = pcall(function()
+        return Players:GetUserIdFromNameAsync(username)
+    end)
+    if success then
+        local desc = Players:GetHumanoidDescriptionFromUserId(userId)
+        local char = LocalPlayer.Character
+        if char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                hum:ApplyDescription(desc)
+            end
+        end
+        copyInput.Text = "Copied!"
+    else
+        copyInput.Text = "User not found!"
+    end
+end)
+
+-- === TELEPORT SECTION ===
+local tpFrame = makeSection("Teleport to Player", 90)
+local tpInput = Instance.new("TextBox")
+tpInput.PlaceholderText = "Enter username..."
+tpInput.Size = UDim2.new(0.6, 0, 0, 28)
+tpInput.Position = UDim2.new(0, 8, 0, 30)
+tpInput.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+tpInput.TextColor3 = Color3.fromRGB(0, 0, 0)
+tpInput.Font = Enum.Font.Gotham
+tpInput.TextSize = 13
+tpInput.BorderSizePixel = 0
+tpInput.Parent = tpFrame
+local c3 = Instance.new("UICorner") c3.CornerRadius = UDim.new(0,4) c3.Parent = tpInput
+
+local tpBtn = Instance.new("TextButton")
+tpBtn.Text = "Go"
+tpBtn.Size = UDim2.new(0.3, 0, 0, 28)
+tpBtn.Position = UDim2.new(0.68, 0, 0, 30)
+tpBtn.BackgroundColor3 = Color3.fromRGB(255, 80, 0)
+tpBtn.TextColor3 = Color3.fromRGB(255,255,255)
+tpBtn.Font = Enum.Font.GothamBold
+tpBtn.TextSize = 13
+tpBtn.BorderSizePixel = 0
+tpBtn.Parent = tpFrame
+local c4 = Instance.new("UICorner") c4.CornerRadius = UDim.new(0,4) c4.Parent = tpBtn
+
+tpBtn.MouseButton1Click:Connect(function()
+    local username = tpInput.Text
+    local target = Players:FindFirstChild(username)
+    if target and target.Character then
+        local rootPart = target.Character:FindFirstChild("HumanoidRootPart")
+        local myChar = LocalPlayer.Character
+        local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+        if rootPart and myRoot then
+            myRoot.CFrame = rootPart.CFrame + Vector3.new(0, 3, 0)
+            tpInput.Text = "Teleported!"
+        end
+    else
+        tpInput.Text = "Player not found!"
+    end
+end)
+
+-- === FLY SECTION ===
+local flyFrame = makeSection("Fly", 180)
+local flying = false
+local flyConnection
+local flySpeed = 50
+local bodyVelocity, bodyGyro
+
+local flyBtn = Instance.new("TextButton")
+flyBtn.Text = "Fly: OFF"
+flyBtn.Size = UDim2.new(0.9, 0, 0, 30)
+flyBtn.Position = UDim2.new(0.05, 0, 0, 30)
+flyBtn.BackgroundColor3 = Color3.fromRGB(255, 80, 0)
+flyBtn.TextColor3 = Color3.fromRGB(255,255,255)
+flyBtn.Font = Enum.Font.GothamBold
+flyBtn.TextSize = 14
+flyBtn.BorderSizePixel = 0
+flyBtn.Parent = flyFrame
+local c5 = Instance.new("UICorner") c5.CornerRadius = UDim.new(0,4) c5.Parent = flyBtn
+
+local function stopFly()
+    flying = false
+    flyBtn.Text = "Fly: OFF"
+    if flyConnection then flyConnection:Disconnect() flyConnection = nil end
+    if bodyVelocity then bodyVelocity:Destroy() bodyVelocity = nil end
+    if bodyGyro then bodyGyro:Destroy() bodyGyro = nil end
+    local char = LocalPlayer.Character
+    if char then
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum then hum.PlatformStand = false end
+    end
+end
+
+local function startFly()
+    flying = true
+    flyBtn.Text = "Fly: ON"
+    local char = LocalPlayer.Character
+    if not char then return end
+    local root = char:FindFirstChild("HumanoidRootPart")
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if not root or not hum then return end
+
+    hum.PlatformStand = true
+
+    bodyVelocity = Instance.new("BodyVelocity")
+    bodyVelocity.Velocity = Vector3.zero
+    bodyVelocity.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+    bodyVelocity.Parent = root
+
+    bodyGyro = Instance.new("BodyGyro")
+    bodyGyro.MaxTorque = Vector3.new(1e5, 1e5, 1e5)
+    bodyGyro.D = 100
+    bodyGyro.Parent = root
+
+    local cam = workspace.CurrentCamera
+    flyConnection = RunService.RenderStepped:Connect(function()
+        local dir = Vector3.zero
+        if UserInputService:IsKeyDown(Enum.KeyCode.W) then dir = dir + cam.CFrame.LookVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.S) then dir = dir - cam.CFrame.LookVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.A) then dir = dir - cam.CFrame.RightVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.D) then dir = dir + cam.CFrame.RightVector end
+        if UserInputService:IsKeyDown(Enum.KeyCode.Space) then dir = dir + Vector3.new(0,1,0) end
+        if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then dir = dir - Vector3.new(0,1,0) end
+        bodyVelocity.Velocity = dir * flySpeed
+        if dir ~= Vector3.zero then
+            bodyGyro.CFrame = CFrame.new(Vector3.zero, dir)
+        end
+    end)
+end
+
+flyBtn.MouseButton1Click:Connect(function()
+    if flying then stopFly() else startFly() end
+end)
+
+-- === MINIMIZE / CLOSE ===
+local minimized = false
+MinimizeBtn.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    ContentFrame.Visible = not minimized
+    MainFrame.Size = minimized and UDim2.new(0, 320, 0, 60) or UDim2.new(0, 320, 0, 400)
+end)
+
+local guiVisible = true
+CloseBtn.MouseButton1Click:Connect(function()
+    guiVisible = not guiVisible
+    MainFrame.Visible = guiVisible
+end)
